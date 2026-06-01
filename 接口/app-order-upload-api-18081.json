@@ -1,0 +1,2007 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "App订单模块与通用上传接口",
+    "version": "1.0.0",
+    "description": "仅包含 /api/app/order/** 和 /api/app/upload/image。字段传参与返回数据字段说明见 paths、components.schemas 与 x-api-field-summary。"
+  },
+  "servers": [
+    {
+      "url": "http://192.168.1.11:8080",
+      "description": "本地调试服务"
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "paths": {
+    "/api/app/upload/image": {
+      "post": {
+        "tags": [
+          "App通用上传接口"
+        ],
+        "summary": "上传图片",
+        "description": "上传 App 业务图片并返回标准附件对象，支付凭证等多图场景可直接复用。",
+        "operationId": "uploadImage",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "required": [
+                  "file"
+                ],
+                "type": "object",
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "返回上传结果",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppImageUploadResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/app/order/payment/submit": {
+      "post": {
+        "tags": [
+          "App订单合同接口"
+        ],
+        "summary": "提交支付凭证",
+        "description": "提交多张支付凭证图片后，订单进入支付资料已提交状态，等待后台审核。",
+        "operationId": "submitPayment",
+        "requestBody": {
+          "description": "提交支付凭证请求参数",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AppGpuOrderPaymentSubmitDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "提交结果",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppSimpleResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/app/order/create": {
+      "post": {
+        "tags": [
+          "App订单合同接口"
+        ],
+        "summary": "创建显卡订单",
+        "description": "提交订单后立即生成合同PDF，并返回订单和合同主键信息。",
+        "operationId": "create",
+        "requestBody": {
+          "description": "创建显卡订单请求参数",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AppGpuOrderCreateDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "创建订单结果",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppGpuOrderCreateResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/app/order/contract/sign": {
+      "post": {
+        "tags": [
+          "App订单合同接口"
+        ],
+        "summary": "提交合同签署",
+        "description": "前端上传签名文件后提交签署，后端叠加乙方签名和经销商默认签章，生成签署版合同。",
+        "operationId": "sign",
+        "requestBody": {
+          "description": "合同签署请求参数",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AppGpuOrderContractSignDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "签署结果",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppSimpleResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/app/order/contract/post": {
+      "post": {
+        "tags": [
+          "App订单合同接口"
+        ],
+        "summary": "提交合同邮寄信息",
+        "description": "电子签署完成后提交纸质回执合同邮寄信息，订单进入待收件阶段。",
+        "operationId": "submitContractPost",
+        "requestBody": {
+          "description": "提交合同邮寄信息请求参数",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AppGpuOrderContractPostDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "提交结果",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppSimpleResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/app/order/cancel": {
+      "post": {
+        "tags": [
+          "App订单合同接口"
+        ],
+        "summary": "取消订单",
+        "description": "仅待支付和支付审核驳回状态允许取消，已签署未邮寄及之后阶段不允许直接取消。",
+        "operationId": "cancel",
+        "requestBody": {
+          "description": "取消订单请求参数",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AppGpuOrderCancelDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "取消结果",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppSimpleResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/app/order/list": {
+      "get": {
+        "tags": [
+          "App订单合同接口"
+        ],
+        "summary": "获取订单列表",
+        "description": "按列表页 Tab 状态分页获取当前经销商订单卡片数据。",
+        "operationId": "list",
+        "parameters": [
+          {
+            "name": "tab",
+            "in": "query",
+            "description": "列表 Tab：ALL PAYING PAY_REVIEW CONTRACT_POST CONTRACT_REVIEW COMPLETED",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "ALL"
+            },
+            "example": "CONTRACT_POST"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "页码",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "default": 1
+            },
+            "example": 1
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "每页条数",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "default": 10
+            },
+            "example": 10
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "订单分页结果",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppGpuOrderPageResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/app/order/detail": {
+      "get": {
+        "tags": [
+          "App订单合同接口"
+        ],
+        "summary": "获取订单详情",
+        "description": "返回订单摘要、合同文件、支付凭证、回执地址、邮寄信息和审核记录。",
+        "operationId": "detail",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "description": "订单ID",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "example": 1
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "订单详情",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppGpuOrderDetailResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/app/order/contract/view": {
+      "get": {
+        "tags": [
+          "App订单合同接口"
+        ],
+        "summary": "查看合同文件",
+        "description": "返回订单当前有效合同文件信息，可直接用于预览或下载。",
+        "operationId": "viewContract",
+        "parameters": [
+          {
+            "name": "orderId",
+            "in": "query",
+            "description": "订单ID",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "example": 1
+          },
+          {
+            "name": "contractId",
+            "in": "query",
+            "description": "合同ID，多合同订单必传以指定具体合同",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "example": 1
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "合同文件信息",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppGpuOrderFileResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/app/order/contract/sign-meta": {
+      "get": {
+        "tags": [
+          "App订单合同接口"
+        ],
+        "summary": "获取合同签署元数据",
+        "description": "返回合同预览地址、签署坐标、乙方签章是否已配置和回执地址信息。",
+        "operationId": "signMeta",
+        "parameters": [
+          {
+            "name": "orderId",
+            "in": "query",
+            "description": "订单ID",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "example": 1
+          },
+          {
+            "name": "contractId",
+            "in": "query",
+            "description": "合同ID，多合同订单必传以指定具体合同",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "example": 1
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "合同签署元数据",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppGpuOrderSignMetaResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/app/order/contract/download": {
+      "get": {
+        "tags": [
+          "App订单合同接口"
+        ],
+        "summary": "下载合同文件",
+        "description": "当前实现与查看合同共用同一文件返回结构，前端可直接使用 fileUrl 下载。",
+        "operationId": "downloadContract",
+        "parameters": [
+          {
+            "name": "orderId",
+            "in": "query",
+            "description": "订单ID",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "example": 1
+          },
+          {
+            "name": "contractId",
+            "in": "query",
+            "description": "合同ID，多合同订单必传以指定具体合同",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "example": 1
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "合同文件信息",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppGpuOrderFileResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "name": "bearerAuth",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "schemas": {
+      "AppAttachmentFileVO": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "附件ID",
+            "format": "int64",
+            "example": 101
+          },
+          "name": {
+            "type": "string",
+            "description": "文件名",
+            "example": "payment-1.png"
+          },
+          "url": {
+            "type": "string",
+            "description": "文件访问地址"
+          },
+          "size": {
+            "type": "integer",
+            "description": "文件大小，单位字节",
+            "format": "int64",
+            "example": 12345
+          },
+          "sizeText": {
+            "type": "string",
+            "description": "文件大小展示文案",
+            "example": "12 KB"
+          },
+          "ext": {
+            "type": "string",
+            "description": "文件扩展名",
+            "example": "png"
+          }
+        },
+        "description": "附件文件展示数据"
+      },
+      "AppDealerSealUploadVO": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "附件ID",
+            "format": "int64",
+            "example": 1
+          },
+          "contentType": {
+            "type": "string",
+            "description": "文件MIME类型",
+            "example": "image/png"
+          },
+          "ext": {
+            "type": "string",
+            "description": "文件扩展名",
+            "example": "png"
+          },
+          "hash": {
+            "type": "string",
+            "description": "文件哈希值"
+          },
+          "name": {
+            "type": "string",
+            "description": "上传后文件名",
+            "example": "4f4a0ef9b8a54f30a74d36fce2a0f78d.png"
+          },
+          "path": {
+            "type": "string",
+            "description": "文件存储路径",
+            "example": "public/storage/images/20260509/4f4a0ef9b8a54f30a74d36fce2a0f78d.png"
+          },
+          "size": {
+            "type": "integer",
+            "description": "文件大小（字节）",
+            "format": "int64",
+            "example": 102400
+          },
+          "url": {
+            "type": "string",
+            "description": "文件访问地址",
+            "example": "http://127.0.0.1:8080/storage/images/20260509/4f4a0ef9b8a54f30a74d36fce2a0f78d.png"
+          },
+          "extra": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "description": "图片附加信息"
+            },
+            "description": "图片附加信息"
+          }
+        },
+        "description": "经销商签章上传结果"
+      },
+      "AppGpuOrderActionsVO": {
+        "type": "object",
+        "properties": {
+          "canUploadPaymentVoucher": {
+            "type": "boolean",
+            "description": "是否允许上传或重新上传支付凭证",
+            "example": true
+          },
+          "canSignContract": {
+            "type": "boolean",
+            "description": "是否存在可签署合同",
+            "example": true
+          },
+          "canCancel": {
+            "type": "boolean",
+            "description": "是否允许取消订单",
+            "example": true
+          }
+        },
+        "description": "订单详情页面动作权限"
+      },
+      "AppGpuOrderCancelDTO": {
+        "required": [
+          "orderId"
+        ],
+        "type": "object",
+        "properties": {
+          "orderId": {
+            "type": "integer",
+            "description": "订单ID",
+            "format": "int64",
+            "example": 1
+          },
+          "cancelReason": {
+            "type": "string",
+            "description": "取消原因",
+            "example": "用户暂不购买"
+          }
+        },
+        "description": "订单取消请求参数"
+      },
+      "AppGpuOrderContractPostDTO": {
+        "required": [
+          "contractId",
+          "expressCompany",
+          "expressNo",
+          "orderId"
+        ],
+        "type": "object",
+        "properties": {
+          "orderId": {
+            "type": "integer",
+            "description": "订单ID",
+            "format": "int64",
+            "example": 1
+          },
+          "contractId": {
+            "type": "integer",
+            "description": "合同ID",
+            "format": "int64",
+            "example": 1
+          },
+          "expressCompany": {
+            "type": "string",
+            "description": "快递公司",
+            "example": "顺丰速运"
+          },
+          "expressNo": {
+            "type": "string",
+            "description": "快递单号",
+            "example": "SF1234567890"
+          },
+          "postedAt": {
+            "type": "string",
+            "description": "寄件时间，格式 yyyy-MM-dd HH:mm:ss",
+            "example": "2026-05-10 18:30:00"
+          },
+          "postReceiptFile": {
+            "type": "object",
+            "description": "寄件凭证文件JSON，沿用上传组件返回结构"
+          },
+          "remark": {
+            "type": "string",
+            "description": "寄件备注",
+            "example": "已按要求寄出"
+          }
+        },
+        "description": "合同邮寄信息提交请求参数"
+      },
+      "AppGpuOrderContractPostVO": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "邮寄记录ID",
+            "format": "int64",
+            "example": 1
+          },
+          "postStatus": {
+            "type": "string",
+            "description": "邮寄状态",
+            "example": "已邮寄待收件"
+          },
+          "postStatusCode": {
+            "type": "integer",
+            "description": "邮寄状态码",
+            "format": "int32",
+            "example": 2
+          },
+          "expressCompany": {
+            "type": "string",
+            "description": "快递公司",
+            "example": "顺丰速运"
+          },
+          "expressNo": {
+            "type": "string",
+            "description": "快递单号",
+            "example": "SF1234567890"
+          },
+          "postedAt": {
+            "type": "string",
+            "description": "寄件时间",
+            "example": "2026-05-10 18:30:00"
+          },
+          "postReceiptFile": {
+            "type": "object",
+            "description": "寄件凭证文件原始值"
+          },
+          "postReceiptFileUrl": {
+            "type": "string",
+            "description": "寄件凭证访问地址",
+            "example": "http://127.0.0.1:8080/storage/post-receipt.png"
+          },
+          "postRemark": {
+            "type": "string",
+            "description": "寄件备注",
+            "example": "已按要求寄出"
+          },
+          "receiveStatus": {
+            "type": "string",
+            "description": "收件状态",
+            "example": "待收件"
+          },
+          "receiveStatusCode": {
+            "type": "integer",
+            "description": "收件状态码",
+            "format": "int32",
+            "example": 1
+          },
+          "receivedAt": {
+            "type": "string",
+            "description": "收件时间",
+            "example": "2026-05-12 09:00:00"
+          },
+          "receiveRemark": {
+            "type": "string",
+            "description": "收件备注",
+            "example": "待管理员收件"
+          }
+        },
+        "description": "合同邮寄信息数据"
+      },
+      "AppGpuOrderContractSignDTO": {
+        "required": [
+          "contractId",
+          "orderId",
+          "signFile"
+        ],
+        "type": "object",
+        "properties": {
+          "orderId": {
+            "type": "integer",
+            "description": "订单ID",
+            "format": "int64",
+            "example": 1
+          },
+          "contractId": {
+            "type": "integer",
+            "description": "合同ID",
+            "format": "int64",
+            "example": 1
+          },
+          "signFile": {
+            "type": "object",
+            "description": "签名文件JSON，沿用上传组件返回结构"
+          },
+          "signerName": {
+            "type": "string",
+            "description": "签署人姓名",
+            "example": "张三"
+          },
+          "signTraceJson": {
+            "type": "string",
+            "description": "签字轨迹JSON",
+            "example": "[]"
+          },
+          "signPositionJson": {
+            "type": "string",
+            "description": "前端传入的用户签名坐标JSON，模板未配置时使用",
+            "example": "[{\"page\":1,\"x\":100,\"y\":120,\"width\":120,\"height\":50}]"
+          },
+          "sealPositionJson": {
+            "type": "string",
+            "description": "前端传入的用户签章坐标JSON，模板未配置时使用",
+            "example": "[{\"page\":1,\"x\":320,\"y\":120,\"width\":120,\"height\":120}]"
+          }
+        },
+        "description": "合同签署请求参数"
+      },
+      "AppGpuOrderContractVO": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "合同ID",
+            "format": "int64",
+            "example": 1
+          },
+          "contractNo": {
+            "type": "string",
+            "description": "合同编号",
+            "example": "HT20260510123000EFGH5678"
+          },
+          "contractName": {
+            "type": "string",
+            "description": "合同名称，优先使用合同模板名称",
+            "example": "嘉兴量子云板科技有限公司采购合同"
+          },
+          "contractStatus": {
+            "type": "string",
+            "description": "合同状态",
+            "example": "待电子签署"
+          },
+          "contractStatusCode": {
+            "type": "integer",
+            "description": "合同状态码",
+            "format": "int32",
+            "example": 2
+          },
+          "receiptAddress": {
+            "type": "string",
+            "description": "回执地址",
+            "example": "上海市浦东新区XXX路100号"
+          },
+          "receiptContact": {
+            "type": "string",
+            "description": "回执联系人",
+            "example": "李四"
+          },
+          "receiptPhone": {
+            "type": "string",
+            "description": "回执联系电话",
+            "example": "13800000000"
+          },
+          "signedAt": {
+            "type": "string",
+            "description": "合同签署时间",
+            "example": "2026-05-10 12:30:00"
+          },
+          "currentFile": {
+            "$ref": "#/components/schemas/AppGpuOrderFileVO"
+          },
+          "contractPost": {
+            "$ref": "#/components/schemas/AppGpuOrderContractPostVO"
+          }
+        },
+        "description": "订单合同数据"
+      },
+      "AppGpuOrderCreateDTO": {
+        "required": [
+          "productId",
+          "quantity"
+        ],
+        "type": "object",
+        "properties": {
+          "productId": {
+            "type": "integer",
+            "description": "商品ID",
+            "format": "int64",
+            "example": 1
+          },
+          "quantity": {
+            "type": "integer",
+            "description": "购买数量",
+            "format": "int32",
+            "example": 2
+          },
+          "remark": {
+            "type": "string",
+            "description": "订单备注",
+            "example": "请尽快处理"
+          }
+        },
+        "description": "显卡订单创建请求参数"
+      },
+      "AppGpuOrderCreateResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "description": "业务状态码，1表示成功，0表示普通错误，400表示登录失效需要退出登录",
+            "format": "int32",
+            "example": 1
+          },
+          "msg": {
+            "type": "string",
+            "description": "响应消息",
+            "example": "操作成功"
+          },
+          "data": {
+            "$ref": "#/components/schemas/AppGpuOrderCreateVO"
+          }
+        },
+        "description": "订单创建响应体"
+      },
+      "AppGpuOrderCreateVO": {
+        "type": "object",
+        "properties": {
+          "orderId": {
+            "type": "integer",
+            "description": "订单ID",
+            "format": "int64",
+            "example": 1
+          },
+          "orderNo": {
+            "type": "string",
+            "description": "订单编号",
+            "example": "GPUO20260510123000ABCD1234"
+          },
+          "orderStatus": {
+            "type": "string",
+            "description": "订单主状态",
+            "example": "待付款处理"
+          },
+          "orderStatusCode": {
+            "type": "integer",
+            "description": "订单主状态码",
+            "format": "int32",
+            "example": 1
+          },
+          "contractStatus": {
+            "type": "string",
+            "description": "合同状态",
+            "example": "待电子签署"
+          },
+          "contractStatusCode": {
+            "type": "integer",
+            "description": "合同状态码",
+            "format": "int32",
+            "example": 2
+          },
+          "contracts": {
+            "type": "array",
+            "description": "本次下单生成的合同列表",
+            "items": {
+              "$ref": "#/components/schemas/AppGpuOrderContractVO"
+            }
+          }
+        },
+        "description": "订单创建结果数据"
+      },
+      "AppGpuOrderDetailResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "description": "业务状态码，1表示成功，0表示普通错误，400表示登录失效需要退出登录",
+            "format": "int32",
+            "example": 1
+          },
+          "msg": {
+            "type": "string",
+            "description": "响应消息",
+            "example": "操作成功"
+          },
+          "data": {
+            "$ref": "#/components/schemas/AppGpuOrderDetailVO"
+          }
+        },
+        "description": "订单详情响应体"
+      },
+      "AppGpuOrderDetailVO": {
+        "type": "object",
+        "properties": {
+          "orderId": {
+            "type": "integer",
+            "description": "订单ID",
+            "format": "int64",
+            "example": 1
+          },
+          "orderNo": {
+            "type": "string",
+            "description": "订单编号",
+            "example": "GPUO20260510123000ABCD1234"
+          },
+          "displayStatus": {
+            "type": "string",
+            "description": "页面顶部统一展示状态",
+            "example": "待电子签署"
+          },
+          "displayStatusCode": {
+            "type": "integer",
+            "description": "页面顶部统一展示状态码",
+            "format": "int32",
+            "example": 20
+          },
+          "displayStatusType": {
+            "type": "string",
+            "description": "页面顶部统一展示状态来源：PAYMENT CONTRACT ORDER",
+            "example": "CONTRACT"
+          },
+          "orderStatus": {
+            "type": "string",
+            "description": "订单主状态",
+            "example": "待付款处理"
+          },
+          "orderStatusCode": {
+            "type": "integer",
+            "description": "订单主状态码",
+            "format": "int32",
+            "example": 1
+          },
+          "paymentStatus": {
+            "type": "string",
+            "description": "支付状态",
+            "example": "待支付"
+          },
+          "paymentStatusCode": {
+            "type": "integer",
+            "description": "支付状态码",
+            "format": "int32",
+            "example": 1
+          },
+          "contractStatus": {
+            "type": "string",
+            "description": "合同聚合状态",
+            "example": "待电子签署"
+          },
+          "contractStatusCode": {
+            "type": "integer",
+            "description": "合同聚合状态码",
+            "format": "int32",
+            "example": 2
+          },
+          "paymentVoucher": {
+            "$ref": "#/components/schemas/AppGpuOrderPaymentVoucherVO"
+          },
+          "contracts": {
+            "type": "array",
+            "description": "订单合同列表",
+            "items": {
+              "$ref": "#/components/schemas/AppGpuOrderContractVO"
+            }
+          },
+          "summary": {
+            "$ref": "#/components/schemas/AppGpuOrderSummaryVO"
+          },
+          "actions": {
+            "$ref": "#/components/schemas/AppGpuOrderActionsVO"
+          }
+        },
+        "description": "订单详情数据"
+      },
+      "AppGpuOrderFileResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "description": "业务状态码，1表示成功，0表示普通错误，400表示登录失效需要退出登录",
+            "format": "int32",
+            "example": 1
+          },
+          "msg": {
+            "type": "string",
+            "description": "响应消息",
+            "example": "操作成功"
+          },
+          "data": {
+            "$ref": "#/components/schemas/AppGpuOrderFileVO"
+          }
+        },
+        "description": "订单文件响应体"
+      },
+      "AppGpuOrderFileVO": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "文件ID",
+            "format": "int64",
+            "example": 1
+          },
+          "fileType": {
+            "type": "string",
+            "description": "文件类型",
+            "example": "已签署合同"
+          },
+          "fileTypeCode": {
+            "type": "string",
+            "description": "文件类型编码",
+            "example": "SIGNED_PDF"
+          },
+          "fileName": {
+            "type": "string",
+            "description": "文件名称",
+            "example": "HT20260510123000.pdf"
+          },
+          "fileUrl": {
+            "type": "string",
+            "description": "文件访问地址",
+            "example": "http://127.0.0.1:8080/storage/contracts/pdf/20260510/HT20260510123000.pdf"
+          },
+          "fileSize": {
+            "type": "integer",
+            "description": "文件大小，单位字节",
+            "format": "int64",
+            "example": 102400
+          },
+          "fileSizeText": {
+            "type": "string",
+            "description": "文件大小展示文案",
+            "example": "100 KB"
+          },
+          "latest": {
+            "type": "boolean",
+            "description": "是否当前最新文件",
+            "example": true
+          }
+        },
+        "description": "订单合同文件数据"
+      },
+      "AppGpuOrderListActionsVO": {
+        "type": "object",
+        "properties": {
+          "canViewDetail": {
+            "type": "boolean",
+            "description": "是否可查看详情",
+            "example": true
+          },
+          "canPostContract": {
+            "type": "boolean",
+            "description": "是否可前往邮寄",
+            "example": true
+          },
+          "canViewLogistics": {
+            "type": "boolean",
+            "description": "是否可查看物流",
+            "example": true
+          }
+        },
+        "description": "订单列表卡片订单级动作权限"
+      },
+      "AppGpuOrderListContractActionsVO": {
+        "type": "object",
+        "properties": {
+          "canSign": {
+            "type": "boolean",
+            "description": "是否可电子签署",
+            "example": false
+          },
+          "canPost": {
+            "type": "boolean",
+            "description": "是否可提交邮寄信息",
+            "example": true
+          },
+          "canDownload": {
+            "type": "boolean",
+            "description": "是否可下载合同",
+            "example": true
+          },
+          "canViewLogistics": {
+            "type": "boolean",
+            "description": "是否可查看物流",
+            "example": false
+          }
+        },
+        "description": "订单列表合同级动作权限"
+      },
+      "AppGpuOrderListContractVO": {
+        "type": "object",
+        "properties": {
+          "contractId": {
+            "type": "integer",
+            "description": "合同ID",
+            "format": "int64",
+            "example": 1
+          },
+          "contractNo": {
+            "type": "string",
+            "description": "合同编号",
+            "example": "HT20260510123000EFGH5678"
+          },
+          "contractName": {
+            "type": "string",
+            "description": "合同名称",
+            "example": "销售合同.pdf"
+          },
+          "contractStatus": {
+            "type": "string",
+            "description": "合同流程状态",
+            "example": "已签署待邮寄"
+          },
+          "contractStatusCode": {
+            "type": "integer",
+            "description": "合同流程状态码",
+            "format": "int32",
+            "example": 3
+          },
+          "fileName": {
+            "type": "string",
+            "description": "当前合同文件名",
+            "example": "销售合同.pdf"
+          },
+          "fileUrl": {
+            "type": "string",
+            "description": "当前合同文件访问地址"
+          },
+          "fileSize": {
+            "type": "integer",
+            "description": "当前合同文件大小，单位字节",
+            "format": "int64",
+            "example": 3774873
+          },
+          "fileSizeText": {
+            "type": "string",
+            "description": "当前合同文件大小展示文案",
+            "example": "3.6 MB"
+          },
+          "latest": {
+            "type": "boolean",
+            "description": "是否当前最新文件",
+            "example": true
+          },
+          "actions": {
+            "$ref": "#/components/schemas/AppGpuOrderListContractActionsVO"
+          }
+        },
+        "description": "订单列表合同数据"
+      },
+      "AppGpuOrderListItemVO": {
+        "type": "object",
+        "properties": {
+          "orderId": {
+            "type": "integer",
+            "description": "订单ID",
+            "format": "int64",
+            "example": 1
+          },
+          "orderNo": {
+            "type": "string",
+            "description": "订单编号",
+            "example": "GPUO20260510123000ABCD1234"
+          },
+          "displayStatus": {
+            "type": "string",
+            "description": "列表卡片统一展示状态",
+            "example": "部分邮寄"
+          },
+          "displayStatusCode": {
+            "type": "integer",
+            "description": "列表卡片统一展示状态码",
+            "format": "int32",
+            "example": 22
+          },
+          "displayStatusType": {
+            "type": "string",
+            "description": "列表卡片统一展示状态来源：PAYMENT CONTRACT ORDER",
+            "example": "CONTRACT"
+          },
+          "productName": {
+            "type": "string",
+            "description": "商品名称",
+            "example": "H800/80GB"
+          },
+          "productModel": {
+            "type": "string",
+            "description": "商品型号",
+            "example": "80GB"
+          },
+          "productImage": {
+            "type": "string",
+            "description": "商品图片地址"
+          },
+          "quantity": {
+            "type": "integer",
+            "description": "购买数量",
+            "format": "int32",
+            "example": 2
+          },
+          "payableAmount": {
+            "type": "string",
+            "description": "应付金额",
+            "example": "265.23"
+          },
+          "contracts": {
+            "type": "array",
+            "description": "订单合同列表",
+            "items": {
+              "$ref": "#/components/schemas/AppGpuOrderListContractVO"
+            }
+          },
+          "actions": {
+            "$ref": "#/components/schemas/AppGpuOrderListActionsVO"
+          }
+        },
+        "description": "订单列表项数据"
+      },
+      "AppGpuOrderPageResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "description": "业务状态码，1表示成功，0表示普通错误，400表示登录失效需要退出登录",
+            "format": "int32",
+            "example": 1
+          },
+          "msg": {
+            "type": "string",
+            "description": "响应消息",
+            "example": "操作成功"
+          },
+          "data": {
+            "$ref": "#/components/schemas/AppGpuOrderPageVO"
+          }
+        },
+        "description": "订单分页响应体"
+      },
+      "AppGpuOrderPageVO": {
+        "type": "object",
+        "properties": {
+          "list": {
+            "type": "array",
+            "description": "当前页订单列表",
+            "items": {
+              "$ref": "#/components/schemas/AppGpuOrderListItemVO"
+            }
+          },
+          "current": {
+            "type": "integer",
+            "description": "当前页码",
+            "format": "int64",
+            "example": 1
+          },
+          "pageSize": {
+            "type": "integer",
+            "description": "每页条数",
+            "format": "int64",
+            "example": 10
+          },
+          "total": {
+            "type": "integer",
+            "description": "总记录数",
+            "format": "int64",
+            "example": 20
+          },
+          "pages": {
+            "type": "integer",
+            "description": "总页数",
+            "format": "int64",
+            "example": 2
+          }
+        },
+        "description": "订单分页数据"
+      },
+      "AppGpuOrderPaymentSubmitDTO": {
+        "required": [
+          "orderId",
+          "voucherFiles"
+        ],
+        "type": "object",
+        "properties": {
+          "orderId": {
+            "type": "integer",
+            "description": "订单ID",
+            "format": "int64",
+            "example": 1
+          },
+          "voucherFiles": {
+            "type": "object",
+            "description": "支付凭证图片数组，沿用上传组件返回结构"
+          }
+        },
+        "description": "支付凭证提交请求参数"
+      },
+      "AppGpuOrderPaymentVoucherVO": {
+        "type": "object",
+        "properties": {
+          "submitted": {
+            "type": "boolean",
+            "description": "是否已提交支付凭证",
+            "example": true
+          },
+          "reviewStatus": {
+            "type": "string",
+            "description": "审核状态",
+            "example": "审核通过"
+          },
+          "reviewStatusCode": {
+            "type": "integer",
+            "description": "审核状态码",
+            "format": "int32",
+            "example": 5
+          },
+          "files": {
+            "type": "array",
+            "description": "支付凭证图片列表",
+            "items": {
+              "$ref": "#/components/schemas/AppAttachmentFileVO"
+            }
+          }
+        },
+        "description": "支付凭证数据"
+      },
+      "AppGpuOrderSignMetaResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "description": "业务状态码，1表示成功，0表示普通错误，400表示登录失效需要退出登录",
+            "format": "int32",
+            "example": 1
+          },
+          "msg": {
+            "type": "string",
+            "description": "响应消息",
+            "example": "操作成功"
+          },
+          "data": {
+            "$ref": "#/components/schemas/AppGpuOrderSignMetaVO"
+          }
+        },
+        "description": "合同签署元数据响应体"
+      },
+      "AppGpuOrderSignMetaVO": {
+        "type": "object",
+        "properties": {
+          "orderId": {
+            "type": "integer",
+            "description": "订单ID",
+            "format": "int64",
+            "example": 1
+          },
+          "contractId": {
+            "type": "integer",
+            "description": "合同ID",
+            "format": "int64",
+            "example": 1
+          },
+          "contractNo": {
+            "type": "string",
+            "description": "合同编号",
+            "example": "HT20260510123000EFGH5678"
+          },
+          "previewUrl": {
+            "type": "string",
+            "description": "合同预览地址",
+            "example": "http://127.0.0.1:8080/storage/contracts/pdf/20260510/HT20260510123000.pdf"
+          },
+          "partyASealReady": {
+            "type": "boolean",
+            "description": "甲方签章是否已处理",
+            "example": true
+          },
+          "partyBSealConfigured": {
+            "type": "boolean",
+            "description": "乙方签章是否已配置",
+            "example": true
+          },
+          "signerPositionJson": {
+            "type": "string",
+            "description": "乙方签名坐标JSON"
+          },
+          "signPositionJson": {
+            "type": "string",
+            "description": "乙方签名坐标JSON，签署接口 signPositionJson 可直接使用"
+          },
+          "sealPositionJson": {
+            "type": "string",
+            "description": "乙方签章坐标JSON，签署接口 sealPositionJson 可直接使用"
+          },
+          "receiptAddress": {
+            "type": "string",
+            "description": "回执地址",
+            "example": "上海市浦东新区XXX路100号"
+          },
+          "receiptContact": {
+            "type": "string",
+            "description": "回执联系人",
+            "example": "李四"
+          },
+          "receiptPhone": {
+            "type": "string",
+            "description": "回执联系电话",
+            "example": "13800000000"
+          }
+        },
+        "description": "合同签署元数据"
+      },
+      "AppGpuOrderSummaryVO": {
+        "type": "object",
+        "properties": {
+          "productName": {
+            "type": "string",
+            "description": "资源配置",
+            "example": "H800/80G"
+          },
+          "quantity": {
+            "type": "integer",
+            "description": "购买数量",
+            "format": "int32",
+            "example": 1
+          },
+          "payableAmount": {
+            "type": "string",
+            "description": "订单总额",
+            "example": "100.59"
+          },
+          "payeeName": {
+            "type": "string",
+            "description": "收款方",
+            "example": "嘉兴量宇云枢科技有限公司"
+          },
+          "payeeBankName": {
+            "type": "string",
+            "description": "收款方开户行",
+            "example": "招商银行股份有限公司嘉兴分行"
+          },
+          "payeeBankAccount": {
+            "type": "string",
+            "description": "收款方账号",
+            "example": "573902757810006"
+          },
+          "payeeAddress": {
+            "type": "string",
+            "description": "收款方地址",
+            "example": "浙江省嘉兴市经济技术开发区长水街道嘉南美地1幢2602室"
+          }
+        },
+        "description": "订单详情摘要数据"
+      },
+      "AppImageUploadResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "description": "业务状态码，1表示成功，0表示普通错误，400表示登录失效需要退出登录",
+            "format": "int32",
+            "example": 1
+          },
+          "msg": {
+            "type": "string",
+            "description": "响应消息",
+            "example": "操作成功"
+          },
+          "data": {
+            "$ref": "#/components/schemas/AppDealerSealUploadVO"
+          }
+        },
+        "description": "App通用图片上传响应体"
+      },
+      "AppSimpleResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "description": "业务状态码，1表示成功，0表示普通错误，400表示登录失效需要退出登录",
+            "format": "int32",
+            "example": 1
+          },
+          "msg": {
+            "type": "string",
+            "description": "响应消息",
+            "example": "操作成功"
+          },
+          "data": {
+            "type": "object",
+            "description": "响应数据"
+          }
+        },
+        "description": "无数据返回响应体"
+      }
+    }
+  },
+  "x-api-field-summary": {
+    "/api/app/upload/image": {
+      "post": {
+        "summary": "上传图片",
+        "description": "上传 App 业务图片并返回标准附件对象，支付凭证等多图场景可直接复用。",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "required": [
+                  "file"
+                ],
+                "type": "object",
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "返回上传结果",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppImageUploadResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/app/order/payment/submit": {
+      "post": {
+        "summary": "提交支付凭证",
+        "description": "提交多张支付凭证图片后，订单进入支付资料已提交状态，等待后台审核。",
+        "parameters": [],
+        "requestBody": {
+          "description": "提交支付凭证请求参数",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AppGpuOrderPaymentSubmitDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "提交结果",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppSimpleResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/app/order/create": {
+      "post": {
+        "summary": "创建显卡订单",
+        "description": "提交订单后立即生成合同PDF，并返回订单和合同主键信息。",
+        "parameters": [],
+        "requestBody": {
+          "description": "创建显卡订单请求参数",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AppGpuOrderCreateDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "创建订单结果",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppGpuOrderCreateResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/app/order/contract/sign": {
+      "post": {
+        "summary": "提交合同签署",
+        "description": "前端上传签名文件后提交签署，后端叠加乙方签名和经销商默认签章，生成签署版合同。",
+        "parameters": [],
+        "requestBody": {
+          "description": "合同签署请求参数",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AppGpuOrderContractSignDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "签署结果",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppSimpleResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/app/order/contract/post": {
+      "post": {
+        "summary": "提交合同邮寄信息",
+        "description": "电子签署完成后提交纸质回执合同邮寄信息，订单进入待收件阶段。",
+        "parameters": [],
+        "requestBody": {
+          "description": "提交合同邮寄信息请求参数",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AppGpuOrderContractPostDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "提交结果",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppSimpleResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/app/order/cancel": {
+      "post": {
+        "summary": "取消订单",
+        "description": "仅待支付和支付审核驳回状态允许取消，已签署未邮寄及之后阶段不允许直接取消。",
+        "parameters": [],
+        "requestBody": {
+          "description": "取消订单请求参数",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AppGpuOrderCancelDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "取消结果",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppSimpleResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/app/order/list": {
+      "get": {
+        "summary": "获取订单列表",
+        "description": "按列表页 Tab 状态分页获取当前经销商订单卡片数据。",
+        "parameters": [
+          {
+            "name": "tab",
+            "in": "query",
+            "required": false,
+            "description": "列表 Tab：ALL PAYING PAY_REVIEW CONTRACT_POST CONTRACT_REVIEW COMPLETED",
+            "schema": {
+              "type": "string",
+              "default": "ALL"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "description": "页码",
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "default": 1
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "每页条数",
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "default": 10
+            }
+          }
+        ],
+        "requestBody": {},
+        "responses": {
+          "200": {
+            "description": "订单分页结果",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppGpuOrderPageResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/app/order/detail": {
+      "get": {
+        "summary": "获取订单详情",
+        "description": "返回订单摘要、合同文件、支付凭证、回执地址、邮寄信息和审核记录。",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "required": true,
+            "description": "订单ID",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {},
+        "responses": {
+          "200": {
+            "description": "订单详情",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppGpuOrderDetailResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/app/order/contract/view": {
+      "get": {
+        "summary": "查看合同文件",
+        "description": "返回订单当前有效合同文件信息，可直接用于预览或下载。",
+        "parameters": [
+          {
+            "name": "orderId",
+            "in": "query",
+            "required": true,
+            "description": "订单ID",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "contractId",
+            "in": "query",
+            "required": false,
+            "description": "合同ID，多合同订单必传以指定具体合同",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {},
+        "responses": {
+          "200": {
+            "description": "合同文件信息",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppGpuOrderFileResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/app/order/contract/sign-meta": {
+      "get": {
+        "summary": "获取合同签署元数据",
+        "description": "返回合同预览地址、签署坐标、乙方签章是否已配置和回执地址信息。",
+        "parameters": [
+          {
+            "name": "orderId",
+            "in": "query",
+            "required": true,
+            "description": "订单ID",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "contractId",
+            "in": "query",
+            "required": false,
+            "description": "合同ID，多合同订单必传以指定具体合同",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {},
+        "responses": {
+          "200": {
+            "description": "合同签署元数据",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppGpuOrderSignMetaResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/app/order/contract/download": {
+      "get": {
+        "summary": "下载合同文件",
+        "description": "当前实现与查看合同共用同一文件返回结构，前端可直接使用 fileUrl 下载。",
+        "parameters": [
+          {
+            "name": "orderId",
+            "in": "query",
+            "required": true,
+            "description": "订单ID",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "contractId",
+            "in": "query",
+            "required": false,
+            "description": "合同ID，多合同订单必传以指定具体合同",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {},
+        "responses": {
+          "200": {
+            "description": "合同文件信息",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppGpuOrderFileResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-tab-values": {
+    "ALL": "全部",
+    "PAYING": "支付中",
+    "PAY_REVIEW": "支付审核",
+    "CONTRACT_POST": "合同邮寄",
+    "CONTRACT_REVIEW": "合同审核",
+    "COMPLETED": "已完成"
+  },
+  "x-common-response-code": {
+    "1": "成功",
+    "0": "业务错误",
+    "400": "登录失效或未登录"
+  }
+}

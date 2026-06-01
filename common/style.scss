@@ -1,0 +1,19 @@
+/* 1. 保留自定义字体定义 */
+@font-face {
+  font-family: 'CustomFont';
+  src: url('static/common/fonts/blockdole.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* 2. 文本元素使用自定义字体 */
+body, uni-text {
+  font-family: 'CustomFont', sans-serif;
+  // font-weight: bold !important;
+}
+
+/* 3. 强制uView图标使用原生字体 */
+.u-icon, .u-icon:before {
+  font-family: "uicon-iconfont" !important;
+}

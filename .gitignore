@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.hbuilderx/
+.unpackage/
+.claude-tmp/
+.claude_*.txt
+.vscode/
+*.log
+.DS_Store
+Thumbs.db

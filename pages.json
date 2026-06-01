@@ -1,0 +1,234 @@
+{
+	"pages": [
+		{
+			"path": "pages/index/index",
+			"style": {
+				"navigationBarTitleText": "电子签章",
+				"navigationBarBackgroundColor": "#F4F8FE",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/me/me",
+			"style": {
+				"navigationBarTitleText": "个人中心",
+				"navigationBarBackgroundColor": "#EAF2FF",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/login/login",
+			"style": {
+				"navigationBarTitleText": "登录",
+				"navigationStyle": "custom",
+				"navigationBarBackgroundColor": "#EAF2FF",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/forgot-password/forgot-password",
+			"style": {
+				"navigationBarTitleText": "忘记密码",
+				"navigationBarBackgroundColor": "#F5F7F9",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/splash-screen/splash-screen",
+			"style": {
+				"navigationBarTitleText": "启动画面",
+				"navigationStyle": "custom"
+			}
+		},
+		{
+			"path": "pages/test/test",
+			"style": {
+				"navigationBarTitleText": ""
+			}
+		}
+	],
+	"subPackages": [{
+		"root": "pages/subcontracting",
+		"pages": [{
+			"path": "language/language",
+			"style": {
+				"navigationBarTitleText": "选择语言",
+				"navigationBarBackgroundColor": "#F5F7F9",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "set-password/set-password",
+			"style": {
+				"navigationBarTitleText": "设置密码",
+				"navigationBarBackgroundColor": "#F5F7F9",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "address/address",
+			"style": {
+				"navigationBarTitleText": "地址管理",
+				"navigationBarBackgroundColor": "#EAF2FF",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "address/add",
+			"style": {
+				"navigationBarTitleText": "新增地址",
+				"navigationBarBackgroundColor": "#EAF2FF",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "corporate-information/corporate-information",
+			"style": {
+				"navigationBarTitleText": "企业信息",
+				"navigationBarBackgroundColor": "#EAF2FF",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "up-mobile/up-mobile",
+			"style": {
+				"navigationBarTitleText": "修改手机号",
+				"navigationBarBackgroundColor": "#EAF2FF",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "order/all/all",
+			"style": {
+				"navigationBarTitleText": "我的订单",
+				"navigationBarBackgroundColor": "#EAF2FF",
+				"navigationBarTextStyle": "black",
+				"enablePullDownRefresh": true
+			}
+		},
+		{
+			"path": "order/review/review",
+			"style": {
+				"navigationBarTitleText": "支付审核",
+				"navigationBarBackgroundColor": "#EAF2FF",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "banner/detail/detail",
+			"style": {
+				"navigationBarTitleText": "详情",
+				"navigationBarBackgroundColor": "#EAF2FF",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "gpu/detail/detail",
+			"style": {
+				"navigationBarTitleText": "GPU详情介绍",
+				"navigationBarBackgroundColor": "#EAF2FF",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "gpu/order-detail/order-detail",
+			"style": {
+				"navigationBarTitleText": "订单详情介绍",
+				"navigationBarBackgroundColor": "#EAF2FF",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "seal/seal",
+			"style": {
+				"navigationBarTitleText": "印章管理",
+				"navigationBarBackgroundColor": "#EAF2FF",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "gpu/voucher/voucher",
+			"style": {
+				"navigationBarTitleText": "上传支付凭证",
+				"navigationBarBackgroundColor": "#EAF2FF",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "gpu/sign/sign",
+			"style": {
+				"navigationBarTitleText": "签字",
+				"navigationBarBackgroundColor": "#EAF2FF",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "gpu/contract/contract",
+			"style": {
+				"navigationBarTitleText": "合同协议"
+			}
+		},
+		{
+			"path": "gpu/contract/contract-s",
+			"style": {
+				"navigationBarTitleText": "合同协议"
+			}
+		},
+		{
+			"path": "gpu/success-order/success-order",
+			"style": {
+				"navigationBarTitleText": "提交",
+				"navigationStyle": "custom",
+				"navigationBarBackgroundColor": "#EAF2FF",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "mail/mail",
+			"style": {
+				"navigationBarTitleText": "待邮寄",
+				"navigationBarBackgroundColor": "#EAF2FF",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "mail/logistics/logistics",
+			"style": {
+				"navigationBarTitleText": "物流",
+				"navigationBarBackgroundColor": "#EAF2FF",
+				"navigationBarTextStyle": "black"
+			}
+		}
+	]
+	}],
+	"preloadRule": {
+		"pages/login/login": {
+			"network": "all",
+			"packages": ["pages/subcontracting"]
+		}
+	},
+	"globalStyle": {
+		"navigationBarTextStyle": "black",
+		"navigationBarTitleText": "电子签章",
+		"navigationBarBackgroundColor": "#FFFFFF",
+		"backgroundColor": "#FFFFFF"
+	},
+	"tabBar": {
+		"color": "#999",
+		"selectedColor": "#2563EB ",
+		"borderStyle": "black",
+		"backgroundColor": "#ffffff",
+		"list": [{
+			"pagePath": "pages/index/index",
+			"iconPath": "static/tabbar/index.png",
+			"selectedIconPath": "static/tabbar/index-s.png",
+			"text": "首页"
+		},
+		{
+			"pagePath": "pages/me/me",
+			"iconPath": "static/tabbar/me.png",
+			"selectedIconPath": "static/tabbar/me-s.png",
+			"text": "个人中心"
+		}]
+	}
+}
